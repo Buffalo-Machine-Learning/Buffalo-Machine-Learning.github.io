@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://buffalo-machine-learning.github.io/sitemap.xml

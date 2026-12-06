@@ -375,3 +375,39 @@ h2 {
     transition: none !important;
   }
 }
+
+/* Secondary company logo watermark */
+
+.contact {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-watermark {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(180px, 25vw, 380px);
+  height: auto;
+  opacity: 0.9;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-brand:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .contact-watermark {
+    right: -40px;
+    width: 220px;
+    opacity: 0.5;
+  }
+}
