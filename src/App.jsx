@@ -32,6 +32,23 @@ const services = [
   },
 ]
 
+const projects = [
+  {
+    name: 'WeatherMap',
+    status: 'In development',
+    description:
+      'An interactive weather visualization platform designed to make geospatial weather data accessible through intuitive maps, forecast visualization, and data exploration tools.',
+    tags: [
+      'Weather Data',
+      'Geospatial',
+      'Analytics',
+      'Data APIs',
+    ],
+    image: `${import.meta.env.BASE_URL}weathermap.png`,
+    url: 'https://buffalo-machine-learning.github.io/WeatherMapping/',
+  },
+]
+
 function App() {
   return (
     <div className="site" id="home">
@@ -56,6 +73,7 @@ function App() {
 
           <div className="nav-links">
             <a href="#services">Services</a>
+            <a href="#projects">Projects</a>
 
             <a
               href={GITHUB_URL}
@@ -163,6 +181,82 @@ function App() {
             ))}
           </div>
         </section>
+        
+        
+{/* Projects */}
+<section
+  id="projects"
+  className="projects"
+  aria-labelledby="projects-heading"
+>
+  <div className="container">
+    <p className="eyebrow">OUR PROJECTS</p>
+
+    <h2 id="projects-heading">
+      What we're building.
+    </h2>
+
+    <p className="section-description">
+      Explore our ongoing projects, data products,
+      and machine learning applications. We build
+      tools that make complex data more accessible,
+      useful, and actionable.
+    </p>
+
+    <div className="projects-grid">
+      {projects.map((project) => (
+        <article
+          className="project-card"
+          key={project.name}
+        >
+          <a
+            className="project-image-link"
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              className="project-image"
+              src={project.image}
+              alt={`${project.name} application preview`}
+              loading="lazy"
+            />
+          </a>
+
+          <div className="project-content">
+            <div className="project-heading">
+              <h3>{project.name}</h3>
+
+              <span className="project-status">
+                {project.status}
+              </span>
+            </div>
+
+            <p>{project.description}</p>
+
+            <div className="tags">
+              {project.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+
+            <div className="project-actions">
+              <a
+                className="button primary"
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore project ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+              
 
         {/* Contact */}
         <section
@@ -170,6 +264,7 @@ function App() {
           className="contact"
           aria-labelledby="contact-heading"
         >
+
 
           {/* Secondary logo watermark */}
           <img
